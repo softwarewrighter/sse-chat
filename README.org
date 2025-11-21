@@ -1,0 +1,168 @@
+#+TITLE: SSE Chat - Real-Time Chat Application
+#+AUTHOR: Mike
+#+DATE: 2025-11-21
+
+* Overview
+
+A simple real-time chat application demonstrating Server-Sent Events (SSE) for
+real-time communication between multiple clients. Built with React and Express.
+
+** Features
+
+- Real-time message broadcasting to all connected clients
+- Clean, modern UI with gradient styling
+- Automatic reconnection handling
+- Connection status indicator
+- No database required (in-memory message broadcasting)
+
+** Technology Stack
+
+- *Frontend*: React 18 (via CDN), vanilla JavaScript
+- *Backend*: Node.js with Express
+- *Communication*: Server-Sent Events (SSE) for server→client, HTTP POST for client→server
+
+* Quick Start
+
+** Prerequisites
+
+- Node.js (v14 or higher)
+- npm
+- Emacs (for code extraction from org files)
+
+** Installation & Running
+
+1. Extract code from the org file using Emacs:
+   #+BEGIN_SRC bash
+   emacs -Q --batch --eval "(require 'org)" --eval '(org-babel-tangle-file "sse-ex.org")'
+   #+END_SRC
+
+2. Install dependencies:
+   #+BEGIN_SRC bash
+   npm install
+   #+END_SRC
+
+3. Start the server:
+   #+BEGIN_SRC bash
+   npm start
+   #+END_SRC
+
+4. Open =http://localhost:3001= in multiple browser tabs to test
+
+* Documentation
+
+** Main Implementation Document
+
+See [[file:sse-ex.org][sse-ex.org]] for the complete literate programming document that contains:
+- Full implementation details
+- Architecture explanation
+- Code with documentation
+- Comparison with WebSockets
+- Extension ideas
+
+** Simple Explanation
+
+See [[file:ELI5.txt][ELI5.txt]] for a simple explanation of how the implementation works,
+using everyday analogies.
+
+* Evaluating Code Blocks in the Org File
+
+The =sse-ex.org= file uses Org-mode's literate programming features with code
+blocks that include =:tangle= directives to specify output files.
+
+** Method 1: Extract All Code Blocks (Tangling)
+
+From the command line using Emacs in batch mode:
+
+#+BEGIN_SRC bash
+emacs -Q --batch --eval "(require 'org)" --eval '(org-babel-tangle-file "sse-ex.org")'
+#+END_SRC
+
+This will extract all code blocks with =:tangle= directives and create the
+corresponding files:
+- =package.json=
+- =server.js=
+- =public/index.html=
+- =public/app.js=
+
+** Method 2: Inside Emacs Interactively
+
+1. Open =sse-ex.org= in Emacs
+2. Press =C-c C-v t= (=org-babel-tangle=)
+3. All code blocks will be written to their specified files
+
+** Method 3: Evaluate Individual Code Blocks
+
+To execute a single code block in Emacs:
+
+1. Place cursor inside the code block
+2. Press =C-c C-c= (=org-babel-execute-src-block=)
+
+Note: JavaScript code blocks won't execute directly, but this is useful for
+bash blocks like installation commands.
+
+** Method 4: Using the Custom Extraction Script
+
+An alternative Node.js script is provided:
+
+#+BEGIN_SRC bash
+node extract-code.js
+#+END_SRC
+
+This parses the org file and extracts tangled code blocks without requiring Emacs.
+
+* Project Structure
+
+#+BEGIN_SRC text
+sse-chat/
+├── README.org              # This file
+├── sse-ex.org             # Main literate programming document
+├── ELI5.txt               # Simple explanation
+├── extract-code.js        # Alternative code extraction script
+├── .gitignore             # Git ignore rules
+├── package.json           # Node.js dependencies
+├── server.js              # Express server with SSE
+└── public/
+    ├── index.html         # HTML with embedded styles
+    └── app.js             # React chat application
+#+END_SRC
+
+* How It Works
+
+** Server-Sent Events (SSE)
+
+SSE provides a unidirectional channel from server to client:
+
+1. Client connects to =/events= endpoint
+2. Server keeps the connection open
+3. Server pushes messages anytime using =res.write()=
+4. Client receives messages via the =EventSource= API
+
+** Message Flow
+
+1. User types message → React component updates state
+2. User clicks Send → =fetch()= POST to =/message=
+3. Server receives POST → Broadcasts to all clients via SSE
+4. All clients receive → Update their message lists
+5. UI updates → New message appears in all browsers
+
+* Development
+
+** Running in Development Mode
+
+#+BEGIN_SRC bash
+npm run dev
+#+END_SRC
+
+** Testing
+
+Open multiple browser windows/tabs to =http://localhost:3001= and send messages
+between them to see real-time broadcasting in action.
+
+* License
+
+MIT
+
+* Credits
+
+Implementation inspired by the Yew/Rust/WASM chat example, adapted to use
+JavaScript and React for broader accessibility.
